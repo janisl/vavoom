@@ -237,6 +237,7 @@ void BotTick(float deltaTime)
 	{
 		t_anticip = 0.0;
 	}
+	class<BotPlayer> c = BotPlayer;
 }
 
 //==========================================================================
