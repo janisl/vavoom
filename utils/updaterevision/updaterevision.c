@@ -39,7 +39,8 @@ void stripnl(char *str)
 
 int main(int argc, char **argv)
 {
-	char path[150], command[255], vertag[128], lastlog[128], lasthash[128], *hash = NULL;
+	char command[4096], vertag[128], lastlog[128], lasthash[128], *hash = NULL;
+	int len;
 	FILE *stream = NULL;
 	int gotrev = 0, needupdate = 1;
 
@@ -56,12 +57,18 @@ int main(int argc, char **argv)
 	// on a tag, it returns that tag. Otherwise it returns <most recent tag>-<number of
 	// commits since the tag>-<short hash>.
 	// Use git log to get the time of the latest commit in ISO 8601 format and its full hash.
-	sprintf(command, "git --git-dir=%s.git --work-tree=%s describe --all --dirty=-m && git --git-dir=%s.git --work-tree=%s log -1 --format=%%ai*%%H", argv[2], argv[2], argv[2], argv[2]);
-	sprintf(path, "%s", argv[1]);
+	// The repository path appears four times, so a fixed small buffer overflows
+	// with ordinary checkout locations; check the length instead.
+	len = snprintf(command, sizeof(command), "git --git-dir=%s.git --work-tree=%s describe --all --dirty=-m && git --git-dir=%s.git --work-tree=%s log -1 --format=%%ai*%%H", argv[2], argv[2], argv[2], argv[2]);
+	if (len < 0 || len >= (int)sizeof(command))
+	{
+		fprintf(stderr, "Repository path is too long: %s\n", argv[2]);
+		return 1;
+	}
 
 	//fprintf(stderr, "git --git-dir=%s.git --work-tree=%s describe --tags --dirty=-m && git --git-dir=%s.git --work-tree=%s log -1 --format=%%ai*%%H", argv[2], argv[2], argv[2], argv[2]);
 
-	chdir(path);
+	chdir(argv[1]);
 	stream = popen(command, "r");
 
 	if (NULL != stream)
@@ -78,7 +85,6 @@ int main(int argc, char **argv)
 	}
 
 	command[0] = 0;
-	path[0] = 0;
 
 	if (gotrev)
 	{

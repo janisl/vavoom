@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{85C37386-E5D5-45E6-907D-814C9A3568B4}</ProjectGuid>
+    <ProjectName>libvorbis</ProjectName>
+    <RootNamespace>libvorbis</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <Import Project="thirdparty-config.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="thirdparty-common.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ThirdPartyDir)config\libogg;$(ThirdPartyDir)libogg\include;$(ThirdPartyDir)libvorbis\include;$(ThirdPartyDir)libvorbis\lib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_USE_MATH_DEFINES;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="libvorbis\lib\analysis.c" />
+    <ClCompile Include="libvorbis\lib\bitrate.c" />
+    <ClCompile Include="libvorbis\lib\block.c" />
+    <ClCompile Include="libvorbis\lib\codebook.c" />
+    <ClCompile Include="libvorbis\lib\envelope.c" />
+    <ClCompile Include="libvorbis\lib\floor0.c" />
+    <ClCompile Include="libvorbis\lib\floor1.c" />
+    <ClCompile Include="libvorbis\lib\info.c" />
+    <ClCompile Include="libvorbis\lib\lookup.c" />
+    <ClCompile Include="libvorbis\lib\lpc.c" />
+    <ClCompile Include="libvorbis\lib\lsp.c" />
+    <ClCompile Include="libvorbis\lib\mapping0.c" />
+    <ClCompile Include="libvorbis\lib\mdct.c" />
+    <ClCompile Include="libvorbis\lib\psy.c" />
+    <ClCompile Include="libvorbis\lib\registry.c" />
+    <ClCompile Include="libvorbis\lib\res0.c" />
+    <ClCompile Include="libvorbis\lib\sharedbook.c" />
+    <ClCompile Include="libvorbis\lib\smallft.c" />
+    <ClCompile Include="libvorbis\lib\synthesis.c" />
+    <ClCompile Include="libvorbis\lib\vorbisenc.c" />
+    <ClCompile Include="libvorbis\lib\vorbisfile.c" />
+    <ClCompile Include="libvorbis\lib\window.c" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

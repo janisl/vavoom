@@ -21,35 +21,37 @@
   <PropertyGroup Label="Globals">
     <ProjectGuid>{D4D2D73F-1D39-4832-8FBC-FE49CF3F0833}</ProjectGuid>
     <RootNamespace>vavoom</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
-    <PlatformToolset>v140</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
-    <PlatformToolset>v140</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
     <WholeProgramOptimization>true</WholeProgramOptimization>
-    <PlatformToolset>v140</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
     <WholeProgramOptimization>true</WholeProgramOptimization>
-    <PlatformToolset>v140</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="thirdparty\thirdparty-use.props" />
   <ImportGroup Label="ExtensionSettings">
   </ImportGroup>
   <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="PropertySheets">
@@ -70,16 +72,16 @@
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
     <_ProjectFileVersion>10.0.30319.1</_ProjectFileVersion>
-    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)$(Configuration)\</OutDir>
-    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(SolutionDir)$(Configuration)_$(PlatformName)\</OutDir>
-    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(ProjectName)_$(Configuration)\</IntDir>
-    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(ProjectName)_$(Configuration)_$(PlatformName)\</IntDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)bin\$(Configuration)_$(PlatformName)\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(SolutionDir)bin\$(Configuration)_$(PlatformName)\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)obj\$(Configuration)_$(PlatformName)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(SolutionDir)obj\$(Configuration)_$(PlatformName)\$(ProjectName)\</IntDir>
     <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</LinkIncremental>
     <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkIncremental>
-    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)$(Configuration)\</OutDir>
-    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(SolutionDir)$(Configuration)\</OutDir>
-    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(ProjectName)_$(Configuration)\</IntDir>
-    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(ProjectName)_$(Configuration)\</IntDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)bin\$(Configuration)_$(PlatformName)\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(SolutionDir)bin\$(Configuration)_$(PlatformName)\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)obj\$(Configuration)_$(PlatformName)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(SolutionDir)obj\$(Configuration)_$(PlatformName)\$(ProjectName)\</IntDir>
     <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</LinkIncremental>
     <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkIncremental>
     <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">AllRules.ruleset</CodeAnalysisRuleSet>
@@ -105,22 +107,22 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ExecutablePath>E:\Libraries\bin;E:\Libraries\Git\bin;$(ExecutablePath)</ExecutablePath>
-    <PreBuildEventUseInBuild>false</PreBuildEventUseInBuild>
+    <PreBuildEventUseInBuild>true</PreBuildEventUseInBuild>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <RunCodeAnalysis>false</RunCodeAnalysis>
-    <PreBuildEventUseInBuild>false</PreBuildEventUseInBuild>
+    <PreBuildEventUseInBuild>true</PreBuildEventUseInBuild>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <PreBuildEventUseInBuild>false</PreBuildEventUseInBuild>
+    <PreBuildEventUseInBuild>true</PreBuildEventUseInBuild>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <PreBuildEventUseInBuild>false</PreBuildEventUseInBuild>
+    <PreBuildEventUseInBuild>true</PreBuildEventUseInBuild>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <PreBuildEvent>
       <Message>Update gitrev.h</Message>
-      <Command>"$(OutDir)updaterevision.exe" "C:\Program Files\Git\bin" "$(SolutionDir)../" "$(SolutionDir)../source/gitrev.h"</Command>
+      <Command>"$(OutDir)updaterevision.exe" "C:\Program Files\Git\bin" "$(ProjectDir)../" "$(ProjectDir)..\source\gitrev.h"</Command>
     </PreBuildEvent>
     <Midl>
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -163,7 +165,7 @@
     </ResourceCompile>
     <Link>
       <AdditionalOptions>/LTCG %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalDependencies>winmm.lib;opengl32.lib;openal32.lib;wsock32.lib;libpng.lib;jpeg.lib;zlib.lib;libmad.lib;libmikmod.lib;libmodplug.lib;libvorbis_static.lib;libogg_static.lib;libFLAC_static.lib;libFLAC++_static.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>winmm.lib;opengl32.lib;wsock32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>$(OutDir)vavoom.exe</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries);</IgnoreSpecificDefaultLibraries>
@@ -194,7 +196,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <PreBuildEvent>
       <Message>Update gitrev.h</Message>
-      <Command>"$(OutDir)updaterevision.exe" "C:\Program Files\Git\bin" "$(SolutionDir)../" "$(SolutionDir)../source/gitrev.h"</Command>
+      <Command>"$(OutDir)updaterevision.exe" "C:\Program Files\Git\bin" "$(ProjectDir)../" "$(ProjectDir)..\source\gitrev.h"</Command>
     </PreBuildEvent>
     <Midl>
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -235,7 +237,7 @@
     </ResourceCompile>
     <Link>
       <AdditionalOptions>/LTCG %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalDependencies>winmm.lib;opengl32.lib;openal32.lib;wsock32.lib;libpng.lib;jpeg.lib;zlib.lib;libmad.lib;libmikmod.lib;libmodplug.lib;libvorbis_static.lib;libogg_static.lib;libFLAC_static.lib;libFLAC++_static.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>winmm.lib;opengl32.lib;wsock32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>$(OutDir)vavoom.exe</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
@@ -264,7 +266,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <PreBuildEvent>
       <Message>Update gitrev.h</Message>
-      <Command>"$(OutDir)updaterevision.exe" "C:\Program Files\Git\bin" "$(SolutionDir)../" "$(SolutionDir)../source/gitrev.h"</Command>
+      <Command>"$(OutDir)updaterevision.exe" "C:\Program Files\Git\bin" "$(ProjectDir)../" "$(ProjectDir)..\source\gitrev.h"</Command>
     </PreBuildEvent>
     <Midl>
       <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -297,7 +299,7 @@
       <Culture>0x0000</Culture>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>winmm.lib;opengl32.lib;openal32.lib;wsock32.lib;libpngd.lib;libjpeg_d.lib;zlibd.lib;libmad_d.lib;libmikmod_d.lib;libmodplug_d.lib;libvorbis_static_d.lib;libogg_static_d.lib;libFLAC_static_d.lib;libFLAC++_static_d.lib;win_utf8_io_static_d.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>winmm.lib;opengl32.lib;wsock32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>$(OutDir)vavoom.exe</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <GenerateDebugInformation>true</GenerateDebugInformation>
@@ -317,7 +319,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <PreBuildEvent>
       <Message>Update gitrev.h</Message>
-      <Command>"$(OutDir)updaterevision.exe" "C:\Program Files\Git\bin" "$(SolutionDir)../" "$(SolutionDir)../source/gitrev.h"</Command>
+      <Command>"$(OutDir)updaterevision.exe" "C:\Program Files\Git\bin" "$(ProjectDir)../" "$(ProjectDir)..\source\gitrev.h"</Command>
     </PreBuildEvent>
     <Midl>
       <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -346,7 +348,7 @@
       <Culture>0x0000</Culture>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>user32.lib;ole32.lib;gdi32.lib;winmm.lib;opengl32.lib;openal32.lib;wsock32.lib;libpngd.lib;libjpeg_d.lib;zlibd.lib;libmad_d.lib;libmikmod_d.lib;libvorbis_static_d.lib;libogg_static_d.lib;libmikmod_d.lib;libmodplug_d.lib;libFLAC_static_d.lib;libFLAC++_static_d.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>user32.lib;ole32.lib;gdi32.lib;winmm.lib;opengl32.lib;wsock32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>$(OutDir)vavoom.exe</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <GenerateDebugInformation>true</GenerateDebugInformation>
@@ -762,6 +764,41 @@
     <ProjectReference Include="timidity.vcxproj">
       <Project>{a5e43684-5bc7-4dee-965b-f2e20c360793}</Project>
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="thirdparty\zlib.vcxproj">
+      <Project>{11f930ee-a07f-45d3-ba12-2377df334e0c}</Project>
+    </ProjectReference>
+    <ProjectReference Include="thirdparty\libpng.vcxproj">
+      <Project>{ebfe75fc-9541-43a2-90b7-a57858bba4dc}</Project>
+    </ProjectReference>
+    <ProjectReference Include="thirdparty\jpeg.vcxproj">
+      <Project>{c4a6f4a4-0e2b-4a80-8696-e69571766837}</Project>
+    </ProjectReference>
+    <ProjectReference Include="thirdparty\libogg.vcxproj">
+      <Project>{972dfb6f-6d26-462c-bd84-3f64cf982f15}</Project>
+    </ProjectReference>
+    <ProjectReference Include="thirdparty\libvorbis.vcxproj">
+      <Project>{85c37386-e5d5-45e6-907d-814c9a3568b4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="thirdparty\libFLAC.vcxproj">
+      <Project>{a1c4da42-e3bb-417c-8aca-05ccbd556174}</Project>
+    </ProjectReference>
+    <ProjectReference Include="thirdparty\libFLAC++.vcxproj">
+      <Project>{213988be-10ad-47d9-976f-d56b8dcd10bb}</Project>
+    </ProjectReference>
+    <ProjectReference Include="thirdparty\libmad.vcxproj">
+      <Project>{16401e26-fa35-4c0a-b671-2a6177087a54}</Project>
+    </ProjectReference>
+    <ProjectReference Include="thirdparty\libmikmod.vcxproj">
+      <Project>{7aaf154e-96fc-4e89-a2b2-1ae2ef0498f1}</Project>
+    </ProjectReference>
+    <ProjectReference Include="thirdparty\libmodplug.vcxproj">
+      <Project>{3351d8af-5a29-4857-8d61-8c00f4cfd52d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="thirdparty\OpenAL.vcxproj">
+      <Project>{4984469f-d60a-4c39-bf54-cbfa78760263}</Project>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

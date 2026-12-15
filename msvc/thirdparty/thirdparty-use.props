@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Import into projects that use the bundled third-party libraries.
+  Adds the public include directories and the defines that select static linking.
+  The libraries themselves are linked through ProjectReference items.
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ThirdPartyDir>$(MSBuildThisFileDirectory)</ThirdPartyDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ThirdPartyDir)zlib;$(ThirdPartyDir)config\libpng;$(ThirdPartyDir)libpng;$(ThirdPartyDir)config\jpeg;$(ThirdPartyDir)jpeg;$(ThirdPartyDir)config\libogg;$(ThirdPartyDir)libogg\include;$(ThirdPartyDir)libvorbis\include;$(ThirdPartyDir)flac\include;$(ThirdPartyDir)config\libmad;$(ThirdPartyDir)libmikmod\include;$(ThirdPartyDir)libmodplug\src;$(ThirdPartyDir)openal-soft\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>AL_LIBTYPE_STATIC;FLAC__NO_DLL;MIKMOD_STATIC;MODPLUG_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <!-- System libraries required by the static OpenAL Soft build (WASAPI/WinMM/DirectSound backends). -->
+      <AdditionalDependencies>avrt.lib;winmm.lib;ole32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+</Project>

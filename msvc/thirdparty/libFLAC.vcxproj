@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{A1C4DA42-E3BB-417C-8ACA-05CCBD556174}</ProjectGuid>
+    <ProjectName>libFLAC</ProjectName>
+    <RootNamespace>libFLAC</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <Import Project="thirdparty-config.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="thirdparty-common.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ThirdPartyDir)config\flac;$(ThirdPartyDir)flac\include;$(ThirdPartyDir)flac\src\libFLAC\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>FLAC__NO_DLL;HAVE_CONFIG_H;_USE_MATH_DEFINES;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="flac\src\libFLAC\bitmath.c" />
+    <ClCompile Include="flac\src\libFLAC\bitreader.c" />
+    <ClCompile Include="flac\src\libFLAC\bitwriter.c" />
+    <ClCompile Include="flac\src\libFLAC\cpu.c" />
+    <ClCompile Include="flac\src\libFLAC\crc.c" />
+    <ClCompile Include="flac\src\libFLAC\fixed.c" />
+    <ClCompile Include="flac\src\libFLAC\fixed_intrin_sse2.c" />
+    <ClCompile Include="flac\src\libFLAC\fixed_intrin_ssse3.c" />
+    <ClCompile Include="flac\src\libFLAC\fixed_intrin_sse42.c" />
+    <ClCompile Include="flac\src\libFLAC\fixed_intrin_avx2.c">
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+    </ClCompile>
+    <ClCompile Include="flac\src\libFLAC\float.c" />
+    <ClCompile Include="flac\src\libFLAC\format.c" />
+    <ClCompile Include="flac\src\libFLAC\lpc.c" />
+    <ClCompile Include="flac\src\libFLAC\lpc_intrin_neon.c" />
+    <ClCompile Include="flac\src\libFLAC\lpc_intrin_sse2.c" />
+    <ClCompile Include="flac\src\libFLAC\lpc_intrin_sse41.c" />
+    <ClCompile Include="flac\src\libFLAC\lpc_intrin_avx2.c">
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+    </ClCompile>
+    <ClCompile Include="flac\src\libFLAC\lpc_intrin_fma.c">
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+    </ClCompile>
+    <ClCompile Include="flac\src\libFLAC\md5.c" />
+    <ClCompile Include="flac\src\libFLAC\memory.c" />
+    <ClCompile Include="flac\src\libFLAC\metadata_iterators.c" />
+    <ClCompile Include="flac\src\libFLAC\metadata_object.c" />
+    <ClCompile Include="flac\src\libFLAC\stream_decoder.c" />
+    <ClCompile Include="flac\src\libFLAC\stream_encoder.c" />
+    <ClCompile Include="flac\src\libFLAC\stream_encoder_intrin_sse2.c" />
+    <ClCompile Include="flac\src\libFLAC\stream_encoder_intrin_ssse3.c" />
+    <ClCompile Include="flac\src\libFLAC\stream_encoder_intrin_avx2.c">
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+    </ClCompile>
+    <ClCompile Include="flac\src\libFLAC\stream_encoder_framing.c" />
+    <ClCompile Include="flac\src\libFLAC\window.c" />
+    <ClCompile Include="flac\src\share\win_utf8_io\win_utf8_io.c" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
