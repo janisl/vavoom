@@ -34,8 +34,17 @@
 
 #include "fmd2defs.h"
 #include "drawer.h"
+//	avir has a member function named free(); with _CRTDBG_MAP_ALLOC (MSVC debug
+//	builds) free is a function-like macro, so suspend it while parsing avir.
+#ifdef _MSC_VER
+#pragma push_macro("free")
+#undef free
+#endif
 #include "avir/avir.h"
 #include "avir/avir_float4_sse.h"
+#ifdef _MSC_VER
+#pragma pop_macro("free")
+#endif
 
 // MACROS ------------------------------------------------------------------
 

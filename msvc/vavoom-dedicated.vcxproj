@@ -51,6 +51,7 @@
     <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="thirdparty\thirdparty-use.props" />
   <ImportGroup Label="ExtensionSettings">
   </ImportGroup>
   <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="PropertySheets">
@@ -106,22 +107,22 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ExecutablePath>E:\Libraries\bin;E:\Libraries\Git\bin;$(ExecutablePath)</ExecutablePath>
-    <PreBuildEventUseInBuild>false</PreBuildEventUseInBuild>
+    <PreBuildEventUseInBuild>true</PreBuildEventUseInBuild>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <RunCodeAnalysis>false</RunCodeAnalysis>
-    <PreBuildEventUseInBuild>false</PreBuildEventUseInBuild>
+    <PreBuildEventUseInBuild>true</PreBuildEventUseInBuild>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <PreBuildEventUseInBuild>false</PreBuildEventUseInBuild>
+    <PreBuildEventUseInBuild>true</PreBuildEventUseInBuild>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <PreBuildEventUseInBuild>false</PreBuildEventUseInBuild>
+    <PreBuildEventUseInBuild>true</PreBuildEventUseInBuild>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <PreBuildEvent>
       <Message>Update gitrev.h</Message>
-      <Command>"$(OutDir)updaterevision.exe" "C:\Program Files\Git\bin" "$(SolutionDir)../" "$(SolutionDir)../source/gitrev.h"</Command>
+      <Command>"$(OutDir)updaterevision.exe" "C:\Program Files\Git\bin" "$(ProjectDir)../" "$(ProjectDir)..\source\gitrev.h"</Command>
     </PreBuildEvent>
     <Midl>
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -164,7 +165,7 @@
     </ResourceCompile>
     <Link>
       <AdditionalOptions>/LTCG %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalDependencies>winmm.lib;wsock32.lib;zlib.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>winmm.lib;wsock32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries);</IgnoreSpecificDefaultLibraries>
       <GenerateDebugInformation>false</GenerateDebugInformation>
@@ -194,7 +195,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <PreBuildEvent>
       <Message>Update gitrev.h</Message>
-      <Command>"$(OutDir)updaterevision.exe" "C:\Program Files\Git\bin" "$(SolutionDir)../" "$(SolutionDir)../source/gitrev.h"</Command>
+      <Command>"$(OutDir)updaterevision.exe" "C:\Program Files\Git\bin" "$(ProjectDir)../" "$(ProjectDir)..\source\gitrev.h"</Command>
     </PreBuildEvent>
     <Midl>
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -235,7 +236,7 @@
     </ResourceCompile>
     <Link>
       <AdditionalOptions>/LTCG %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalDependencies>winmm.lib;wsock32.lib;zlib.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>winmm.lib;wsock32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>$(OutDir)vavoom-dedicated.exe</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
@@ -264,7 +265,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <PreBuildEvent>
       <Message>Update gitrev.h</Message>
-      <Command>"$(OutDir)updaterevision.exe" "C:\Program Files\Git\bin" "$(SolutionDir)../" "$(SolutionDir)../source/gitrev.h"</Command>
+      <Command>"$(OutDir)updaterevision.exe" "C:\Program Files\Git\bin" "$(ProjectDir)../" "$(ProjectDir)..\source\gitrev.h"</Command>
     </PreBuildEvent>
     <Midl>
       <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -297,7 +298,7 @@
       <Culture>0x0000</Culture>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>winmm.lib;opengl32.lib;openal32.lib;wsock32.lib;libpngd.lib;libjpeg_d.lib;zlibd.lib;libmad_d.lib;libmikmod_d.lib;libmodplug_d.lib;libvorbis_static_d.lib;libogg_static_d.lib;libFLAC_static_d.lib;libFLAC++_static_d.lib;win_utf8_io_static_d.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>winmm.lib;opengl32.lib;wsock32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>$(OutDir)vavoom-dedicated.exe</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <GenerateDebugInformation>true</GenerateDebugInformation>
@@ -317,7 +318,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <PreBuildEvent>
       <Message>Update gitrev.h</Message>
-      <Command>"$(OutDir)updaterevision.exe" "C:\Program Files\Git\bin" "$(SolutionDir)../" "$(SolutionDir)../source/gitrev.h"</Command>
+      <Command>"$(OutDir)updaterevision.exe" "C:\Program Files\Git\bin" "$(ProjectDir)../" "$(ProjectDir)..\source\gitrev.h"</Command>
     </PreBuildEvent>
     <Midl>
       <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -346,7 +347,7 @@
       <Culture>0x0000</Culture>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>user32.lib;ole32.lib;gdi32.lib;winmm.lib;opengl32.lib;openal32.lib;wsock32.lib;libpngd.lib;libjpeg_d.lib;zlibd.lib;libmad_d.lib;libmikmod_d.lib;libvorbis_static_d.lib;libogg_static_d.lib;libmikmod_d.lib;libmodplug_d.lib;libFLAC_static_d.lib;libFLAC++_static_d.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>user32.lib;ole32.lib;gdi32.lib;winmm.lib;opengl32.lib;wsock32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>$(OutDir)vavoom-dedicated.exe</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <GenerateDebugInformation>true</GenerateDebugInformation>
@@ -593,6 +594,18 @@
     <ProjectReference Include="timidity.vcxproj">
       <Project>{a5e43684-5bc7-4dee-965b-f2e20c360793}</Project>
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="thirdparty\zlib.vcxproj">
+      <Project>{11f930ee-a07f-45d3-ba12-2377df334e0c}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="updaterevision.vcxproj">
+      <Project>{6077b7d6-349f-4077-b552-3bc302ef5859}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

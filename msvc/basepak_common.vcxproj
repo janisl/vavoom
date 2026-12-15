@@ -57,42 +57,12 @@
     <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(SolutionDir)\basepak\$(ProjectName)\</OutDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)obj\$(Configuration)_$(PlatformName)\$(ProjectName)\</IntDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(SolutionDir)obj\$(Configuration)_$(PlatformName)\$(ProjectName)\</IntDir>
-    <NMakeBuildCommandLine Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)$(Configuration)\vlumpy.exe ..\basev\common\basepak.ls 
-if exist $(OutDir) goto end
-goto no 
-:no 
-md $(ProjectDir)$(ProjectName)_$(Configuration)
-goto end 
-:end 
-move basepak.pk3 $(OutDir)
-</NMakeBuildCommandLine>
-    <NMakeBuildCommandLine Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(SolutionDir)$(Configuration)\vlumpy.exe ..\basev\common\basepak.ls 
-if exist $(OutDir) goto end
-goto no 
-:no 
-md $(ProjectDir)$(ProjectName)_$(Configuration)
-goto end 
-:end 
-move basepak.pk3 $(OutDir)
-</NMakeBuildCommandLine>
-    <NMakeReBuildCommandLine Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)$(Configuration)\vlumpy.exe ..\basev\common\basepak.ls 
-if exist $(OutDir) goto end
-goto no 
-:no 
-md $(ProjectDir)$(ProjectName)_$(Configuration)
-goto end 
-:end 
-move basepak.pk3 $(OutDir)</NMakeReBuildCommandLine>
-    <NMakeReBuildCommandLine Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(SolutionDir)$(Configuration)\vlumpy.exe ..\basev\common\basepak.ls 
-if exist $(OutDir) goto end
-goto no 
-:no 
-md $(ProjectDir)$(ProjectName)_$(Configuration)
-goto end 
-:end 
-move basepak.pk3 $(OutDir)</NMakeReBuildCommandLine>
-    <NMakeCleanCommandLine Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" />
-    <NMakeCleanCommandLine Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" />
+    <NMakeBuildCommandLine Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">call "$(ProjectDir)basepak.cmd" common "$(ProjectDir)bin\$(Configuration)_$(Platform)" "$(OutDir.TrimEnd('\'))" "$(IntDir.TrimEnd('\'))"</NMakeBuildCommandLine>
+    <NMakeBuildCommandLine Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">call "$(ProjectDir)basepak.cmd" common "$(ProjectDir)bin\$(Configuration)_$(Platform)" "$(OutDir.TrimEnd('\'))" "$(IntDir.TrimEnd('\'))"</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">call "$(ProjectDir)basepak.cmd" common "$(ProjectDir)bin\$(Configuration)_$(Platform)" "$(OutDir.TrimEnd('\'))" "$(IntDir.TrimEnd('\'))"</NMakeReBuildCommandLine>
+    <NMakeReBuildCommandLine Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">call "$(ProjectDir)basepak.cmd" common "$(ProjectDir)bin\$(Configuration)_$(Platform)" "$(OutDir.TrimEnd('\'))" "$(IntDir.TrimEnd('\'))"</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">if exist "$(OutDir)basepak.pk3" del "$(OutDir)basepak.pk3"</NMakeCleanCommandLine>
+    <NMakeCleanCommandLine Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">if exist "$(OutDir)basepak.pk3" del "$(OutDir)basepak.pk3"</NMakeCleanCommandLine>
     <NMakeOutput Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">basepak.pk3</NMakeOutput>
     <NMakeOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">basepak.pk3</NMakeOutput>
     <NMakePreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
@@ -109,42 +79,12 @@ move basepak.pk3 $(OutDir)</NMakeReBuildCommandLine>
     <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(SolutionDir)\basepak\$(ProjectName)\</OutDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)obj\$(Configuration)_$(PlatformName)\$(ProjectName)\</IntDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(SolutionDir)obj\$(Configuration)_$(PlatformName)\$(ProjectName)\</IntDir>
-    <NMakeBuildCommandLine Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)$(Configuration)\vlumpy.exe ..\basev\common\basepak.ls 
-if exist $(OutDir) goto end
-goto no 
-:no 
-md $(OutDir)
-goto end 
-:end 
-move basepak.pk3 $(OutDir)
-</NMakeBuildCommandLine>
-    <NMakeBuildCommandLine Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(SolutionDir)$(Configuration)\vlumpy.exe ..\basev\common\basepak.ls 
-if exist $(OutDir) goto end
-goto no 
-:no 
-md $(OutDir)
-goto end 
-:end 
-move basepak.pk3 $(OutDir)
-</NMakeBuildCommandLine>
-    <NMakeReBuildCommandLine Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)$(Configuration)\vlumpy.exe ..\basev\common\basepak.ls 
-if exist $(OutDir) goto end
-goto no 
-:no 
-md $(OutDir)
-goto end 
-:end 
-move basepak.pk3 $(OutDir)</NMakeReBuildCommandLine>
-    <NMakeReBuildCommandLine Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(SolutionDir)$(Configuration)\vlumpy.exe ..\basev\common\basepak.ls 
-if exist $(OutDir) goto end
-goto no 
-:no 
-md $(OutDir)
-goto end 
-:end 
-move basepak.pk3 $(OutDir)</NMakeReBuildCommandLine>
-    <NMakeCleanCommandLine Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">del $(OutDir)\basepak.pk3</NMakeCleanCommandLine>
-    <NMakeCleanCommandLine Condition="'$(Configuration)|$(Platform)'=='Release|x64'" />
+    <NMakeBuildCommandLine Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">call "$(ProjectDir)basepak.cmd" common "$(ProjectDir)bin\$(Configuration)_$(Platform)" "$(OutDir.TrimEnd('\'))" "$(IntDir.TrimEnd('\'))"</NMakeBuildCommandLine>
+    <NMakeBuildCommandLine Condition="'$(Configuration)|$(Platform)'=='Release|x64'">call "$(ProjectDir)basepak.cmd" common "$(ProjectDir)bin\$(Configuration)_$(Platform)" "$(OutDir.TrimEnd('\'))" "$(IntDir.TrimEnd('\'))"</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">call "$(ProjectDir)basepak.cmd" common "$(ProjectDir)bin\$(Configuration)_$(Platform)" "$(OutDir.TrimEnd('\'))" "$(IntDir.TrimEnd('\'))"</NMakeReBuildCommandLine>
+    <NMakeReBuildCommandLine Condition="'$(Configuration)|$(Platform)'=='Release|x64'">call "$(ProjectDir)basepak.cmd" common "$(ProjectDir)bin\$(Configuration)_$(Platform)" "$(OutDir.TrimEnd('\'))" "$(IntDir.TrimEnd('\'))"</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">if exist "$(OutDir)basepak.pk3" del "$(OutDir)basepak.pk3"</NMakeCleanCommandLine>
+    <NMakeCleanCommandLine Condition="'$(Configuration)|$(Platform)'=='Release|x64'">if exist "$(OutDir)basepak.pk3" del "$(OutDir)basepak.pk3"</NMakeCleanCommandLine>
     <NMakeOutput Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">basepak.pk3</NMakeOutput>
     <NMakeOutput Condition="'$(Configuration)|$(Platform)'=='Release|x64'">basepak.pk3</NMakeOutput>
     <NMakePreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>

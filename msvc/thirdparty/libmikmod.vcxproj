@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{7AAF154E-96FC-4E89-A2B2-1AE2EF0498F1}</ProjectGuid>
+    <ProjectName>libmikmod</ProjectName>
+    <RootNamespace>libmikmod</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <Import Project="thirdparty-config.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="thirdparty-common.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ThirdPartyDir)config\libmikmod;$(ThirdPartyDir)libmikmod\include;$(ThirdPartyDir)libmikmod;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MIKMOD_BUILD;MIKMOD_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="libmikmod\depackers\mmcmp.c" />
+    <ClCompile Include="libmikmod\depackers\pp20.c" />
+    <ClCompile Include="libmikmod\depackers\s404.c" />
+    <ClCompile Include="libmikmod\depackers\xpk.c" />
+    <ClCompile Include="libmikmod\drivers\drv_AF.c" />
+    <ClCompile Include="libmikmod\drivers\drv_ahi.c" />
+    <ClCompile Include="libmikmod\drivers\drv_aiff.c" />
+    <ClCompile Include="libmikmod\drivers\drv_aix.c" />
+    <ClCompile Include="libmikmod\drivers\drv_alsa.c" />
+    <ClCompile Include="libmikmod\drivers\drv_dart.c" />
+    <ClCompile Include="libmikmod\drivers\drv_dc.c" />
+    <ClCompile Include="libmikmod\drivers\drv_ds.c" />
+    <ClCompile Include="libmikmod\drivers\drv_esd.c" />
+    <ClCompile Include="libmikmod\drivers\drv_gp32.c" />
+    <ClCompile Include="libmikmod\drivers\drv_hp.c" />
+    <ClCompile Include="libmikmod\drivers\drv_mac.c" />
+    <ClCompile Include="libmikmod\drivers\drv_n64.c" />
+    <ClCompile Include="libmikmod\drivers\drv_nas.c" />
+    <ClCompile Include="libmikmod\drivers\drv_nos.c" />
+    <ClCompile Include="libmikmod\drivers\drv_openal.c" />
+    <ClCompile Include="libmikmod\drivers\drv_os2.c" />
+    <ClCompile Include="libmikmod\drivers\drv_osles.c" />
+    <ClCompile Include="libmikmod\drivers\drv_oss.c" />
+    <ClCompile Include="libmikmod\drivers\drv_osx.c" />
+    <ClCompile Include="libmikmod\drivers\drv_pipe.c" />
+    <ClCompile Include="libmikmod\drivers\drv_psp.c" />
+    <ClCompile Include="libmikmod\drivers\drv_pulseaudio.c" />
+    <ClCompile Include="libmikmod\drivers\drv_raw.c" />
+    <ClCompile Include="libmikmod\drivers\drv_sam9407.c" />
+    <ClCompile Include="libmikmod\drivers\drv_sb.c" />
+    <ClCompile Include="libmikmod\drivers\drv_sdl.c" />
+    <ClCompile Include="libmikmod\drivers\drv_sgi.c" />
+    <ClCompile Include="libmikmod\drivers\drv_sndio.c" />
+    <ClCompile Include="libmikmod\drivers\drv_stdout.c" />
+    <ClCompile Include="libmikmod\drivers\drv_sun.c" />
+    <ClCompile Include="libmikmod\drivers\drv_ultra.c" />
+    <ClCompile Include="libmikmod\drivers\drv_vita.c" />
+    <ClCompile Include="libmikmod\drivers\drv_wasapi.c" />
+    <ClCompile Include="libmikmod\drivers\drv_wav.c" />
+    <ClCompile Include="libmikmod\drivers\drv_win.c" />
+    <ClCompile Include="libmikmod\drivers\drv_wss.c" />
+    <ClCompile Include="libmikmod\drivers\drv_xaudio2.c" />
+    <ClCompile Include="libmikmod\loaders\load_669.c" />
+    <ClCompile Include="libmikmod\loaders\load_amf.c" />
+    <ClCompile Include="libmikmod\loaders\load_asy.c" />
+    <ClCompile Include="libmikmod\loaders\load_dsm.c" />
+    <ClCompile Include="libmikmod\loaders\load_far.c" />
+    <ClCompile Include="libmikmod\loaders\load_gdm.c" />
+    <ClCompile Include="libmikmod\loaders\load_gt2.c" />
+    <ClCompile Include="libmikmod\loaders\load_imf.c" />
+    <ClCompile Include="libmikmod\loaders\load_it.c" />
+    <ClCompile Include="libmikmod\loaders\load_m15.c" />
+    <ClCompile Include="libmikmod\loaders\load_med.c" />
+    <ClCompile Include="libmikmod\loaders\load_mod.c" />
+    <ClCompile Include="libmikmod\loaders\load_mtm.c" />
+    <ClCompile Include="libmikmod\loaders\load_okt.c" />
+    <ClCompile Include="libmikmod\loaders\load_s3m.c" />
+    <ClCompile Include="libmikmod\loaders\load_stm.c" />
+    <ClCompile Include="libmikmod\loaders\load_stx.c" />
+    <ClCompile Include="libmikmod\loaders\load_ult.c" />
+    <ClCompile Include="libmikmod\loaders\load_umx.c" />
+    <ClCompile Include="libmikmod\loaders\load_uni.c" />
+    <ClCompile Include="libmikmod\loaders\load_xm.c" />
+    <ClCompile Include="libmikmod\mmio\mmalloc.c" />
+    <ClCompile Include="libmikmod\mmio\mmerror.c" />
+    <ClCompile Include="libmikmod\mmio\mmio.c" />
+    <ClCompile Include="libmikmod\playercode\mdreg.c" />
+    <ClCompile Include="libmikmod\playercode\mdriver.c" />
+    <ClCompile Include="libmikmod\playercode\mdulaw.c" />
+    <ClCompile Include="libmikmod\playercode\mloader.c" />
+    <ClCompile Include="libmikmod\playercode\mlreg.c" />
+    <ClCompile Include="libmikmod\playercode\mlutil.c" />
+    <ClCompile Include="libmikmod\playercode\mplayer.c" />
+    <ClCompile Include="libmikmod\playercode\munitrk.c" />
+    <ClCompile Include="libmikmod\playercode\mwav.c" />
+    <ClCompile Include="libmikmod\playercode\npertab.c" />
+    <ClCompile Include="libmikmod\playercode\sloader.c" />
+    <ClCompile Include="libmikmod\playercode\virtch.c" />
+    <ClCompile Include="libmikmod\playercode\virtch2.c" />
+    <ClCompile Include="libmikmod\playercode\virtch_common.c" />
+    <ClCompile Include="libmikmod\posix\strcasecmp.c" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

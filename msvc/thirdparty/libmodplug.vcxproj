@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{3351D8AF-5A29-4857-8D61-8C00F4CFD52D}</ProjectGuid>
+    <ProjectName>libmodplug</ProjectName>
+    <RootNamespace>libmodplug</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <Import Project="thirdparty-config.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="thirdparty-common.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ThirdPartyDir)libmodplug\src;$(ThirdPartyDir)libmodplug\src\libmodplug;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>MODPLUG_BUILD;MODPLUG_STATIC;_USE_MATH_DEFINES;NOMINMAX;HAVE_STDINT_H;HAVE_SINF;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="libmodplug\src\fastmix.cpp" />
+    <ClCompile Include="libmodplug\src\load_669.cpp" />
+    <ClCompile Include="libmodplug\src\load_abc.cpp" />
+    <ClCompile Include="libmodplug\src\load_amf.cpp" />
+    <ClCompile Include="libmodplug\src\load_ams.cpp" />
+    <ClCompile Include="libmodplug\src\load_dbm.cpp" />
+    <ClCompile Include="libmodplug\src\load_dmf.cpp" />
+    <ClCompile Include="libmodplug\src\load_dsm.cpp" />
+    <ClCompile Include="libmodplug\src\load_far.cpp" />
+    <ClCompile Include="libmodplug\src\load_it.cpp" />
+    <ClCompile Include="libmodplug\src\load_j2b.cpp" />
+    <ClCompile Include="libmodplug\src\load_mdl.cpp" />
+    <ClCompile Include="libmodplug\src\load_med.cpp" />
+    <ClCompile Include="libmodplug\src\load_mid.cpp" />
+    <ClCompile Include="libmodplug\src\load_mod.cpp" />
+    <ClCompile Include="libmodplug\src\load_mt2.cpp" />
+    <ClCompile Include="libmodplug\src\load_mtm.cpp" />
+    <ClCompile Include="libmodplug\src\load_okt.cpp" />
+    <ClCompile Include="libmodplug\src\load_pat.cpp" />
+    <ClCompile Include="libmodplug\src\load_psm.cpp" />
+    <ClCompile Include="libmodplug\src\load_ptm.cpp" />
+    <ClCompile Include="libmodplug\src\load_s3m.cpp" />
+    <ClCompile Include="libmodplug\src\load_stm.cpp" />
+    <ClCompile Include="libmodplug\src\load_ult.cpp" />
+    <ClCompile Include="libmodplug\src\load_umx.cpp" />
+    <ClCompile Include="libmodplug\src\load_wav.cpp" />
+    <ClCompile Include="libmodplug\src\load_xm.cpp" />
+    <ClCompile Include="libmodplug\src\mmcmp.cpp" />
+    <ClCompile Include="libmodplug\src\modplug.cpp" />
+    <ClCompile Include="libmodplug\src\snd_dsp.cpp" />
+    <ClCompile Include="libmodplug\src\snd_flt.cpp" />
+    <ClCompile Include="libmodplug\src\snd_fx.cpp" />
+    <ClCompile Include="libmodplug\src\sndfile.cpp" />
+    <ClCompile Include="libmodplug\src\sndmix.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
