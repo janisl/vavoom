@@ -10,13 +10,14 @@
 #define _CRT_SECURE_NO_DEPRECATE
 
 #include <direct.h>
+#else
+#include <unistd.h>
 #endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
 #include <errno.h>
-#include <unistd.h>
 
 #ifdef _WIN32
 #define popen _popen
