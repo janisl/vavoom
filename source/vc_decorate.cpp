@@ -2372,10 +2372,10 @@ static void ParseActor(VScriptParser* sc, TArray<VClassFixup>& ClassFixups)
 		//	Copy class fixups of the parent class.
 		for (int i = 0; i < ClassFixups.Num(); i++)
 		{
-			VClassFixup& CF = ClassFixups[i];
-			if (CF.Class == ParentClass)
+			if (ClassFixups[i].Class == ParentClass)
 			{
 				VClassFixup& NewCF = ClassFixups.Alloc();
+				VClassFixup& CF = ClassFixups[i];
 				NewCF.Offset = CF.Offset;
 				NewCF.Name = CF.Name;
 				NewCF.ReqParent = CF.ReqParent;
