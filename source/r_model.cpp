@@ -817,6 +817,7 @@ static mmdl_t* Mod_Extradata(VMeshModel* mod)
 	if (LittleLong(*(vuint32*)mod->Data) != IDPOLY2HEADER)
 	{
 		Z_Free(mod->Data);
+		mod->Data = NULL;
 		Sys_Error("model %s is not a md2 model", *mod->Name);
 	}
 
