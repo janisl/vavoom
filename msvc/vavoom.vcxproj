@@ -361,6 +361,25 @@
       <SuppressStartupBanner>true</SuppressStartupBanner>
     </Bscmake>
   </ItemDefinitionGroup>
+  <!-- OpenAL: linked through the official OpenAL Soft binary distribution kept in
+       thirdparty\openal (import library + runtime DLL). Applies to all configurations. -->
+  <ItemDefinitionGroup>
+    <Link>
+      <AdditionalDependencies>OpenAL32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(ThirdPartyDir)openal\lib\$(Platform);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+    <PostBuildEvent>
+      <Message>Copying OpenAL runtime DLLs</Message>
+      <Command>copy /y "$(ThirdPartyDir)openal\redist\$(Platform)\*.dll" "$(OutDir)"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <!-- The official OpenAL Soft Win32 import library is built with GCC and is not
+       SAFESEH-compatible, so safe exception handlers must be disabled on Win32. -->
+  <ItemDefinitionGroup Condition="'$(Platform)'=='Win32'">
+    <Link>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+    </Link>
+  </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="..\source\cheats.cpp" />
     <ClCompile Include="..\source\cmd.cpp" />
@@ -796,9 +815,6 @@
     </ProjectReference>
     <ProjectReference Include="thirdparty\libmodplug.vcxproj">
       <Project>{3351d8af-5a29-4857-8d61-8c00f4cfd52d}</Project>
-    </ProjectReference>
-    <ProjectReference Include="thirdparty\OpenAL.vcxproj">
-      <Project>{4984469f-d60a-4c39-bf54-cbfa78760263}</Project>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

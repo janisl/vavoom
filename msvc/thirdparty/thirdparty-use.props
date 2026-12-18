@@ -10,12 +10,8 @@
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
-      <AdditionalIncludeDirectories>$(ThirdPartyDir)zlib;$(ThirdPartyDir)config\libpng;$(ThirdPartyDir)libpng;$(ThirdPartyDir)config\jpeg;$(ThirdPartyDir)jpeg;$(ThirdPartyDir)config\libogg;$(ThirdPartyDir)libogg\include;$(ThirdPartyDir)libvorbis\include;$(ThirdPartyDir)flac\include;$(ThirdPartyDir)config\libmad;$(ThirdPartyDir)libmikmod\include;$(ThirdPartyDir)libmodplug\src;$(ThirdPartyDir)openal-soft\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>AL_LIBTYPE_STATIC;FLAC__NO_DLL;MIKMOD_STATIC;MODPLUG_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ThirdPartyDir)zlib;$(ThirdPartyDir)config\libpng;$(ThirdPartyDir)libpng;$(ThirdPartyDir)config\jpeg;$(ThirdPartyDir)jpeg;$(ThirdPartyDir)config\libogg;$(ThirdPartyDir)libogg\include;$(ThirdPartyDir)libvorbis\include;$(ThirdPartyDir)flac\include;$(ThirdPartyDir)config\libmad;$(ThirdPartyDir)libmikmod\include;$(ThirdPartyDir)libmodplug\src;$(ThirdPartyDir)openal\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>FLAC__NO_DLL;MIKMOD_STATIC;MODPLUG_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
-    <Link>
-      <!-- System libraries required by the static OpenAL Soft build (WASAPI/WinMM/DirectSound backends). -->
-      <AdditionalDependencies>avrt.lib;winmm.lib;ole32.lib;%(AdditionalDependencies)</AdditionalDependencies>
-    </Link>
   </ItemDefinitionGroup>
 </Project>

@@ -2,6 +2,8 @@
 
 The libraries vavoom needs on Windows are kept here as source. Each one is built as a
 static library by its own project in `Vavoom.sln` (solution folder **thirdparty**).
+The one exception is OpenAL, which is used from its official binary distribution
+(import library + runtime DLL) — see `openal/README.md`.
 
 | Project      | Directory      | Version  | Source |
 |--------------|----------------|----------|--------|
@@ -15,11 +17,16 @@ static library by its own project in `Vavoom.sln` (solution folder **thirdparty*
 | libmad       | `libmad`       | 0.15.1b  | https://sourceforge.net/projects/mad/ |
 | libmikmod    | `libmikmod`    | 3.3.17   | https://sourceforge.net/projects/mikmod/ |
 | libmodplug   | `libmodplug`   | 0.8.9.2  | https://github.com/Konstanty/libmodplug |
-| OpenAL       | `openal-soft`  | 1.25.2   | https://github.com/kcat/openal-soft (built with its bundled fmt 11.2.0) |
+| OpenAL       | `openal`       | 1.25.2 (official binaries) | https://github.com/kcat/openal-soft/releases/tag/1.25.2 |
 
 ## Layout
 
-* `<library>/` – unmodified upstream release sources (except for the patch listed below).
+* `<library>/` – unmodified upstream release sources (except for the patches listed below).
+* `openal/` – the official OpenAL Soft binary distribution: `include/`, import libraries
+  (`lib/Win32`, `lib/x64`) and the runtime DLLs (`redist/Win32`, `redist/x64`: the
+  `OpenAL32.dll` router plus the `soft_oal.dll` runtime, both unmodified). vavoom links
+  `OpenAL32.lib`; a post-build step copies both DLLs next to `vavoom.exe`, where the
+  router finds `soft_oal.dll`. See `openal/README.md`.
 * `config/<library>/` – configuration headers the upstream build would normally generate
   (`config.h`, `pnglibconf.h`, `jconfig.h`, ...). These were produced once with the upstream
   CMake/autoconf scripts, or copied from the prebuilt templates the libraries ship with.
@@ -28,18 +35,17 @@ static library by its own project in `Vavoom.sln` (solution folder **thirdparty*
   (v145 toolset, static CRT `/MT` and `/MTd`, Win32 and x64). The `.lib` files are written to
   `msvc/obj/<Configuration>_<Platform>/lib/`.
 * `thirdparty-use.props` – imported by the projects that use the libraries (vavoom,
-  vavoom-dedicated, vlumpy, gme, libglbsp). It adds the include directories, the static-linking
-  defines (`AL_LIBTYPE_STATIC`, `FLAC__NO_DLL`, `MIKMOD_STATIC`, `MODPLUG_STATIC`) and the
-  system libraries OpenAL needs. The libraries are linked through project references.
+  vavoom-dedicated, vlumpy, gme, libglbsp). It adds the include directories and the
+  static-linking defines (`FLAC__NO_DLL`, `MIKMOD_STATIC`, `MODPLUG_STATIC`). The source
+  libraries are linked through project references; OpenAL is linked from `openal/lib` by
+  the vavoom project itself.
 
 ## Local changes and configuration choices
 
-* **openal-soft/alc/alc.cpp** – one line patched: `std::views::transform(&EffectSlotCluster::operator*)`
-  replaced with an equivalent lambda, because MSVC v145 rejects taking the address of a standard
-  library member function. Upstream 1.25.2 does not compile with this toolset without it.
-* **OpenAL** – `alsoft.common` and `alsoft.fmt` are compiled into the same `OpenAL.lib`.
-  Embedded HRTF data is disabled (`ALSOFT_EMBED_HRTF_DATA` is not defined); this avoids a
-  generated 4.8 MB source file. HRTF tables can still be loaded from `.mhr` files at runtime.
+* **OpenAL** – not built from source; the official OpenAL Soft 1.25.2 binary release is
+  used instead (LGPL — the router and runtime DLLs are redistributed unchanged under
+  `openal/redist/`, license texts kept in `openal/`). The only local adjustment is the
+  `Win64` → `x64` folder rename in `lib/`, so `$(Platform)` resolves directly.
 * **libmad** – `config/libmad/mad.h` is the upstream `msvc++/mad.h` with `FPM_INTEL` (x86 inline
   assembly) replaced by `FPM_64BIT`, so the same header works for both Win32 and x64.
 * **libmikmod** – the DirectSound/WinMM/WASAPI output drivers are disabled; vavoom registers
